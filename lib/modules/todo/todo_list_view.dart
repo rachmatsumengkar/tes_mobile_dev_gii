@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:tes_mobile_dev_gii/core/theme_controller.dart';
 import 'package:tes_mobile_dev_gii/data/models/todo_item.dart';
 import 'todo_controller.dart';
 
@@ -8,8 +9,22 @@ class TodoListView extends GetView<TodoController> {
 
   @override
   Widget build(BuildContext context) {
+    final themeC = Get.put(ThemeController());
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Todo List Sederhana')),
+      appBar: AppBar(
+        title: const Text('Todo List'),
+        actions: [
+          Obx(
+            () => IconButton(
+              icon: Icon(
+                themeC.isDark.value ? Icons.dark_mode : Icons.light_mode,
+              ),
+              onPressed: themeC.toggleTheme,
+            ),
+          ),
+        ],
+      ),
       body: Obx(() => ListView.builder(
             itemCount: controller.tasks.length,
             itemBuilder: (_, i) {
@@ -36,7 +51,7 @@ class TodoListView extends GetView<TodoController> {
                   subtitle: Text(
                     task.description,
                     style: TextStyle(
-                      color: Colors.white,
+                      color: Colors.white.withOpacity(0.9),
                       decoration: task.isDone
                           ? TextDecoration.lineThrough
                           : TextDecoration.none,
@@ -61,10 +76,10 @@ class TodoListView extends GetView<TodoController> {
     final titleController = TextEditingController();
     final descController = TextEditingController();
     final colors = [
+      Colors.red,
       Colors.green,
       Colors.blue,
       Colors.orange,
-      Colors.red,
       Colors.purple
     ];
     var selectedColor = colors[0].value.obs;

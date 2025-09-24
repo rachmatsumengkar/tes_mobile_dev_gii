@@ -24,13 +24,18 @@ class MainApp extends StatelessWidget {
         return GetMaterialApp(
           debugShowCheckedModeBanner: false,
           title: 'Flutter Demo',
-          theme: ThemeData(
-            primarySwatch: Colors.blue,
+          theme: ThemeData.light(),
+          darkTheme: ThemeData.dark().copyWith(
+            appBarTheme: const AppBarTheme(backgroundColor: Colors.black87),
+            floatingActionButtonTheme: const FloatingActionButtonThemeData(
+              backgroundColor: Colors.teal,
+            ),
           ),
+          themeMode: ThemeMode.system,
           initialRoute: AppRoutes.todo,
           getPages: AppPages.routes,
         );
-      }
+      },
     );
   }
 }
