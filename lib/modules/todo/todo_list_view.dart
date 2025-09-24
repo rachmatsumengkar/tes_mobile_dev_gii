@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tes_mobile_dev_gii/core/theme_controller.dart';
 import 'package:tes_mobile_dev_gii/data/models/todo_item.dart';
+import 'package:tes_mobile_dev_gii/modules/todo/add_task_dialog.dart';
 import 'todo_controller.dart';
 
 class TodoListView extends GetView<TodoController> {
@@ -25,11 +26,15 @@ class TodoListView extends GetView<TodoController> {
           ),
         ],
       ),
-      body: Obx(() => ListView.builder(
-            itemCount: controller.tasks.length,
-            itemBuilder: (_, i) {
-              TodoItem task = controller.tasks[i];
-              return Card(
+      body: Obx(
+        () => ListView.builder(
+          padding: const EdgeInsets.all(16),
+          itemCount: controller.tasks.length,
+          itemBuilder: (_, i) {
+            TodoItem task = controller.tasks[i];
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Card(
                 color: Color(task.color),
                 child: ListTile(
                   leading: Checkbox(
@@ -62,88 +67,14 @@ class TodoListView extends GetView<TodoController> {
                     onPressed: () => controller.removeTask(i),
                   ),
                 ),
-              );
-            },
-          )),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _showAddTaskDialog(context),
-        child: const Icon(Icons.add),
-      ),
-    );
-  }
-
-  void _showAddTaskDialog(BuildContext context) {
-    final titleController = TextEditingController();
-    final descController = TextEditingController();
-    final colors = [
-      Colors.red,
-      Colors.green,
-      Colors.blue,
-      Colors.orange,
-      Colors.purple
-    ];
-    var selectedColor = colors[0].value.obs;
-
-    Get.dialog(
-      AlertDialog(
-        title: const Text("Tambah Todo"),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: titleController,
-              decoration: const InputDecoration(labelText: "Judul"),
-            ),
-            TextField(
-              controller: descController,
-              decoration: const InputDecoration(labelText: "Deskripsi"),
-            ),
-            const SizedBox(height: 12),
-            Obx(
-              () => Wrap(
-                spacing: 8,
-                children: colors.map((c) {
-                  return GestureDetector(
-                    onTap: () => selectedColor.value = c.value,
-                    child: Container(
-                      width: 28,
-                      height: 28,
-                      decoration: BoxDecoration(
-                        color: c,
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: selectedColor.value == c.value
-                              ? Colors.black
-                              : Colors.transparent,
-                          width: 2,
-                        ),
-                      ),
-                    ),
-                  );
-                }).toList(),
-              ),
-            ),
-          ],
+              )
+            );
+          },
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Get.back(),
-            child: const Text("Batal"),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              if (titleController.text.isNotEmpty) {
-                controller.addTask(
-                  titleController.text,
-                  descController.text,
-                  selectedColor.value,
-                );
-                Get.back();
-              }
-            },
-            child: const Text("Tambah"),
-          ),
-        ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => showAddTaskDialog(context, controller),
+        child: const Icon(Icons.add),
       ),
     );
   }
